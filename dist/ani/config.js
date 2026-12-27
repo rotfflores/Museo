@@ -36,7 +36,7 @@ window.MUSEUM_CONFIG = {
   rooms: [
     { id: "beginning", title: "Aquí comenzó todo.", route: "beginning-room.js", pieces: ["te-vi", "tu-sonrisa", "me-gustas"] },
     { id: "moments", title: "Momentos que se quedaron.", route: "moments-room.js", piecesFrom: "momentsRoom" },
-    { id: "little-things", title: "Pequeñas cosas, grandes recuerdos.", route: null, piecesFrom: "littleThingsRoom" },
+    { id: "little-things", title: "Pequeñas cosas, grandes recuerdos.", route: "little-things-room.js", piecesFrom: "littleThingsRoom" },
     { id: "you", title: "Así te veo yo.", route: null, piecesFrom: "youRoom" },
     { id: "future", title: "Lo que todavía nos espera.", route: null, piecesFrom: "futureRoom" },
     { id: "artwork", title: "Una obra para ti.", route: null, piecesFrom: "artworkRoom", requires: ["beginning", "moments", "little-things", "you", "future"] }
@@ -153,38 +153,34 @@ window.MUSEUM_CONFIG = {
      Las fotos complementarias ("photo") cuentan dentro del límite de 25 fotografías del museo. */
   littleThingsRoom: {
     title: "Pequeñas cosas, grandes recuerdos",
-    subtitle: "Para cualquiera son objetos. Para nosotros, son parte de nuestra historia.",
-    completionMessage: "Lo pequeño también puede guardar una historia enorme. Ya tienes el sello de esta sala.",
+    subtitle: "Para cualquiera son cosas pequeñas. Para mí, cada una tiene algo de ti.",
+    completionMessage: "Lo pequeño también puede decir mucho. Ya tienes el sello de esta sala.",
     clue: {
       id: "little-things-flower",
       message: "Los detalles también guardan secretos. Has encontrado otra parte de la sorpresa.",
       hint: "Ve a la mesa redonda del centro y rodéala por la derecha: en el borde que mira hacia la derecha brilla una florecita dorada. Tócala."
     },
+    /* Objetos hechos para Ani: salchipapa, songs, whiteHeart, swan, gameLogo, bible. */
     objects: [
-      { id: "tazas", object: "cups", model: null, position: 1, title: "Un café contigo", date: "Nuestras tardes de café",
-        description: "Representan las conversaciones y el tiempo compartido.",
-        dedication: "Muchas veces mi parte favorita del día fue sentarme contigo y hablar de cualquier cosa.",
-        message: "", photo: null, photoAlt: "", audio: null, audioLabel: "Escuchar este recuerdo" },
-      { id: "entradas", object: "tickets", model: null, position: 2, title: "Nuestra función favorita", date: "Una noche de cine",
-        description: "Representan una salida especial.",
-        dedication: "No recuerdo cada escena de la película, pero sí lo que sentí al tenerte a mi lado.",
-        message: "", ticketText: "CINE · SALA 4 · FILA F", photo: null, photoAlt: "", audio: null },
-      { id: "flor", object: "flower", model: null, position: 3, title: "Un detalle que se quedó", date: "Un día cualquiera",
-        description: "Representa un regalo o gesto de cariño.",
-        dedication: "Era una manera pequeña de decirte algo enorme: estaba pensando en ti.",
-        message: "", cardText: "Pensé en ti", photo: null, photoAlt: "", audio: null },
-      { id: "maleta", object: "suitcase", model: null, position: 4, title: "Donde fuimos juntos", date: "Nuestro primer viaje",
-        description: "Representa un viaje o una aventura.",
-        dedication: "El destino era una parte del viaje. La otra, y mi favorita, era compartirlo contigo.",
-        message: "", tags: ["Oaxaca", "Playa del Carmen", "Ciudad de México"], photo: null, photoAlt: "", audio: null },
-      { id: "nota", object: "note", model: null, position: 5, title: "Algo que quería decirte", date: "Un mensaje guardado",
-        description: "Representa un mensaje guardado.",
-        dedication: "Hay palabras que merecen conservarse porque todavía significan lo mismo.",
-        message: "", noteText: "Gracias por quedarte. Contigo todo se siente como casa.", photo: null, photoAlt: "", audio: null },
-      { id: "llavero", object: "keychain", model: null, position: 6, title: "Solo nosotros sabemos", date: "Nuestra pequeña historia",
-        description: "Un objeto que representa una anécdota que sólo nosotros entendemos.",
-        dedication: "Tal vez nadie más entienda por qué esto es especial. Me gusta que nosotros sí.",
-        message: "", photo: null, photoAlt: "", audio: null }
+      { id: "salchipapa", object: "salchipapa", position: 1, title: "Una salchipapa", date: "Nuestro antojo",
+        description: "Un antojo que ya tiene tu nombre.",
+        message: "Hay comidas que ya no puedo ver sin acordarme de ti, y la salchipapa es una de ellas. La próxima, si Dios quiere, nos la comemos juntos." },
+      { id: "canciones", object: "songs", position: 2, title: "Canciones para ti", date: "Las que aún no te canto",
+        description: "Canciones que escribí de tanto pensarte.",
+        message: "Esta hoja guarda las canciones que te he hecho y que todavía no te he cantado. Algunas nacieron sin planearlo, de tanto pensar en ti. Un día te las voy a cantar todas.",
+        noteText: "Para Ani\nDe tanto pensarte\nme nacen canciones,\nversos que guardo\npara cuando te vea…" },
+      { id: "corazon-blanco", object: "whiteHeart", position: 3, title: "Un corazón blanco", date: "Uno de tus emojis favoritos",
+        description: "Amor puro, cariño sincero.",
+        message: "🤍 Es uno de tus emojis favoritos, y te queda perfecto: un cariño puro y sincero, sin tanta carga, pero lleno de verdad. Así es lo que siento por ti." },
+      { id: "cisne", object: "swan", position: 4, title: "Un cisne", date: "Otro de tus emojis favoritos",
+        description: "Elegancia, belleza y un amor fiel.",
+        message: "🦢 Me recuerda tu elegancia, la belleza que llevas y tu sinceridad. Dicen que los cisnes son fieles toda la vida, como sus promesas. Así quiero ser contigo." },
+      { id: "roblox", object: "gameLogo", position: 5, title: "Nuestro juego favorito", date: "Roblox",
+        description: "Risas, sustos y muchas horas juntos.",
+        message: "El juego que más nos ha hecho reír, y también asustarnos, en tantos momentos. Contigo hasta perder se disfruta." },
+      { id: "biblia", object: "bible", position: 6, title: "Mi guía", date: "Cada día",
+        description: "Lo que me acerca a Dios, gracias a ti.",
+        message: "Por la conexión que tienes con Dios, que me hace cada día conectar con el Señor Jesús, para que Él sea mi guía y mi consejero día a día." }
     ]
   },
   /* Sala 04. Cambia fotos, textos, audios y canciones. Las fotos cuentan en el límite de 25 del museo
