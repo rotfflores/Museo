@@ -14,7 +14,7 @@
     const gift=giftUnlocked?artwork.vitrine:null;
     const missing=(config.clueIds||[]).filter(id=>!progress.clues?.includes(id)).length;
     const sections=[
-      {title:'Nuestro recorrido',lines:rooms.map((room,i)=>`${String(i+1).padStart(2,'0')} · ${room.title} — ${room.done?'Completada':`${room.found} de ${room.total} recuerdos`}`)},
+      {title:'Tu recorrido',lines:rooms.map((room,i)=>`${String(i+1).padStart(2,'0')} · ${room.title} — ${room.done?'Completada':`${room.found} de ${room.total} recuerdos`}`)},
       {title:'Me gustaría empezar por este',lines:planLines},
       {title:'Canciones dedicadas',lines:songs.length?songs.flatMap(song=>[`${song.title} · ${song.artist||''}`,song.dedication].filter(Boolean)):['Aún no hay canciones dedicadas.']},
       {title:'La última obra',lines:artRevealed?[text(piece.plaque||artwork.title),text(piece.dedication)].filter(Boolean):['Te espera en la sala 06.'],photo:artRevealed?piece.photo:null},
@@ -22,7 +22,7 @@
       {title:'La sorpresa de las cinco pistas',lines:gift?[text(gift.kind),text(gift.title),text(gift.message),...['date','place','instructions'].map(key=>text(gift[key])).filter(Boolean)].filter(Boolean):[missing?`Has encontrado ${progress.clues?.length||0} de ${config.clueIds?.length||0} pistas. Faltan ${missing} para descubrir la sorpresa.`:'Has reunido las pistas. Completa las primeras cinco salas para abrir la última.'],photo:gift?.photo||null},
     ];
     const complete=rooms.length>0&&rooms.every(room=>room.done);
-    return {couple:config.couple,date:config.date,celebration:config.celebration,complete,rooms,plan,songs,artRevealed,letterRead,giftUnlocked,sections,phrase:complete?text(artwork.completionMessage||'Nuestra historia continúa.'):'Nuestra historia continúa.'};
+    return {couple:config.couple,date:config.date,celebration:config.celebration,complete,rooms,plan,songs,artRevealed,letterRead,giftUnlocked,sections,phrase:complete?text(artwork.completionMessage||'Esta historia continúa.'):'Esta historia continúa.'};
   }
   function shareText(summary,url){return ['El Museo de Nosotros',summary.couple,`${summary.celebration} · ${summary.date}`,...summary.sections.flatMap(section=>['',section.title,...section.lines]),'',summary.phrase,'',url].filter(value=>value!==undefined).join('\n');}
   function whatsappUrl(summary,url){return `https://wa.me/526182051723?text=${encodeURIComponent(shareText(summary,url))}`;}
