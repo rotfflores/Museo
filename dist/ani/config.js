@@ -140,7 +140,11 @@ window.MUSEUM_CONFIG = {
       { id: "piropo", type: "photo", zone: 2, frame: "portrait", title: "Un piropo solo para ti", date: "Cada día",
         phrase: "De tanto pensarte, me tienes desvelado.",
         anecdote: "Podía empezar con un buenos días o con cualquier cosa, pero siempre encontraba la forma de dedicarte un piropo único. «No lo vi venir», me decías. Yo sí: siempre fuiste tú.",
-        src: "assets/ani/sala02/09-piropo.jpg", alt: "captura del chat: «De tanto pensarte me tienes desvelado»" }
+        src: "assets/ani/sala02/09-piropo.jpg", alt: "captura del chat: «De tanto pensarte me tienes desvelado»" },
+      { id: "sin-filtros", type: "photo", zone: 2, frame: "portrait", title: "Tú, sin filtros", date: "Así te quiero ver siempre",
+        phrase: "Cuando eres tú, el mundo no te puede detener.",
+        anecdote: "Esa forma de ser es lo que más me encanta de ti: cuando eres tú, sin filtros, sin poses, y el mundo no te puede detener. Esa es la chica que me tiene enamorado.",
+        src: "assets/ani/sala02/10-sin-filtros.jpg", alt: "Ani con gorra negra, lentes de sol y blusa rosa, posando con actitud" }
     ]
   },
   /* Sala 03. Cada objeto puede usar un modelo de demostración (object: "cups", "tickets", "flower",
