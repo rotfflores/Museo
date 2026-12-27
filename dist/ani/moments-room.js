@@ -189,7 +189,9 @@ function buildRoom() {
   const used=new Map();
   function placeFor(piece) {
     const zone=Math.min(2,Math.max(0,piece.zone|0)),slots=slotsFor(zone),taken=used.get(zone)||new Set();used.set(zone,taken);
-    const order=piece.type==='video'?[...slots.farSlots,...slots.walls]:[...slots.walls,...slots.farSlots];
+    // "slot": "center" pone la obra al centro del muro del fondo de su zona.
+  if(piece.slot==='center'){const far=zone===2?BACK+.1:PARTITIONS[zone]+.17,slot={x:0,z:far,face:'far'};taken.add(`${slot.x},${slot.z}`);return slot;}
+  const order=piece.type==='video'?[...slots.farSlots,...slots.walls]:[...slots.walls,...slots.farSlots];
     const slot=order.find(item=>!taken.has(`${item.x},${item.z}`))||order[0];taken.add(`${slot.x},${slot.z}`);
     return slot;
   }
