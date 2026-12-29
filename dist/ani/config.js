@@ -37,7 +37,7 @@ window.MUSEUM_CONFIG = {
     { id: "beginning", title: "Aquí comenzó todo.", route: "beginning-room.js", pieces: ["te-vi", "tu-sonrisa", "me-gustas"] },
     { id: "moments", title: "Momentos que se quedaron.", route: "moments-room.js", piecesFrom: "momentsRoom" },
     { id: "little-things", title: "Pequeñas cosas, grandes recuerdos.", route: "little-things-room.js", piecesFrom: "littleThingsRoom" },
-    { id: "you", title: "Así te veo yo.", route: null, piecesFrom: "youRoom" },
+    { id: "you", title: "Así te veo yo.", route: "you-room.js", piecesFrom: "youRoom" },
     { id: "future", title: "Lo que todavía nos espera.", route: null, piecesFrom: "futureRoom" },
     { id: "artwork", title: "Una obra para ti.", route: null, piecesFrom: "artworkRoom", requires: ["beginning", "moments", "little-things", "you", "future"] }
   ],
@@ -189,48 +189,33 @@ window.MUSEUM_CONFIG = {
   youRoom: {
     title: "Así te veo yo",
     subtitle: "Quería que, por un momento, pudieras verte a través de mis ojos.",
-    completionMessage: "Esta sala guarda algo que quería que supieras: todo lo que admiro de ti.",
+    completionMessage: "Esta sala guarda algo que quería que supieras: todo lo que veo en ti.",
     clue: {
       id: "you-star",
       message: "Hay formas de brillar que solo descubrimos al conocer a alguien. Has encontrado otra parte de la sorpresa.",
       hint: "Acércate al caballete del centro y mira abajo, a la derecha de sus patas: ahí brilla una estrella dorada. Tócala."
     },
     portraits: [
-      { id: "alegria", title: "Tu manera de alegrar mis días", phrase: "Tu risa, siempre.",
-        dedication: "Hay algo en tu risa que hace que hasta un día complicado se sienta más ligero.",
-        photo: "assets/sala04/retrato-alegria.jpg", alt: "una mujer sonríe con luz cálida junto a una puerta", audio: null, audioLabel: "Escuchar a {sender}",
-        credit: {author: "Konstantin Mishchenko", url: "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-warm-lighting-28442312/"} },
-      { id: "admiro", title: "Lo que admiro de ti", phrase: "Tu fuerza tranquila.",
-        dedication: "Admiro cómo sigues adelante, cómo te esfuerzas y cómo encuentras fuerzas incluso cuando las cosas cuestan.",
-        photo: "assets/sala04/retrato-admiro.jpg", alt: "retrato sereno de una mujer de perfil con luz natural", audio: null, audioLabel: "Escuchar a {sender}",
-        credit: {author: "Alina Chernii", url: "https://www.pexels.com/photo/portrait-of-a-woman-from-profile-18841733/"} },
-      { id: "gestos", title: "Tus pequeños gestos", phrase: "Detalles que lo cambian todo.",
-        dedication: "A veces es una pregunta, un abrazo o la forma en que me escuchas. Son detalles tuyos que para mí significan muchísimo.",
-        photo: "assets/sala04/retrato-gestos.jpg", alt: "dos manos se entrelazan suavemente al atardecer", audio: null, audioLabel: "Escuchar a {sender}",
-        credit: {author: "Jonathan Borba", url: "https://www.pexels.com/photo/romantic-couple-holding-hands-at-sunset-28961734/"} },
-      { id: "ser-yo", title: "Contigo puedo ser yo", phrase: "Sin palabras perfectas.",
-        dedication: "Me gusta poder hablar contigo sin tener que encontrar las palabras perfectas. Sentir que me escuchas también es una forma de sentirme querido.",
-        photo: "assets/sala04/retrato-ser-yo.jpg", alt: "una mujer mira a través de una ventana con luz suave", audio: null, audioLabel: "Escuchar a {sender}",
-        credit: {author: "behrouz sasani", url: "https://www.pexels.com/photo/portrait-of-a-woman-through-a-window-5590429/"} },
-      { id: "elegirte", title: "Te sigo eligiendo", phrase: "Hoy y todos los días.",
-        dedication: "Por lo que hemos vivido y por todo lo que sigo descubriendo de ti. Me hace feliz continuar esta historia contigo.",
-        photo: "assets/sala04/retrato-elegirte.jpg", alt: "una mujer iluminada por el sol al atardecer en un paisaje natural", audio: null, audioLabel: "Escuchar a {sender}",
-        credit: {author: "rasul lotfi", url: "https://www.pexels.com/photo/woman-portrait-at-sunset-14411942/"} }
+      { id: "esa-mirada", title: "Esa mirada", phrase: "Ojitos preciosos.",
+        dedication: "Esa mirada que me conecta con tu alma: ojitos preciosos que proyectan dulzura, ternura y sinceridad.",
+        photo: "assets/ani/sala04/esa-mirada.jpg", alt: "Ani abrazada a una cobija, mirando a la cámara", audio: null },
+      { id: "frente-al-mar", title: "Tu luz", phrase: "Hasta un cielo nublado se ve bonito contigo.",
+        dedication: "Frente al mar, con el cielo nublado, y aun así eras lo que más brillaba. Así te veo yo.",
+        photo: "assets/ani/sala04/frente-al-mar.jpg", alt: "Ani en la playa al atardecer, con blusa lila, bajo una hilera de focos", audio: null }
     ],
     centerpiece: {
       id: "obra-central", title: "Mi obra favorita", plaque: "Hay algo más que quiero mostrarte.",
-      photo: "assets/sala04/obra-favorita.jpg", alt: "una pareja se abraza con sus frentes juntas bajo una luz cálida",
-      credit: {author: "Oğuz Uğur", url: "https://www.pexels.com/photo/portrait-of-hugging-couple-20103982/"},
-      dedication: "Después de todo lo que has visto, quería decirte algo sencillo: me encanta la persona que eres y me hace feliz compartir mi vida contigo."
+      photo: "assets/ani/sala04/obra-central.jpg", alt: "Ani guiñando un ojo, envuelta en una cobija",
+      dedication: "De todo lo que he visto, esta es mi obra favorita: tú. Tu guiño, tus rizos y esa forma tan tuya de sonreír, que hace que cualquier día valga la pena."
     },
-    /* "near" indica junto a qué retrato (1 a 5) va cada estación. Audios aportados por el usuario. */
+    /* "angle" en grados coloca cada canción alrededor del ábside (0 es el fondo). */
     songs: [
-      { id: "cancion-inicio", near: 1, title: "When I Look at You", artist: "Miley Cyrus", cover: null, audio: "assets/sala04/when-i-look-at-you.mp3", link: null,
-        dedication: "Mirarte me devuelve la calma. Contigo me siento en casa." },
-      { id: "cancion-ti", near: 3, title: "Just the Way You Are", artist: "Bruno Mars", cover: null, audio: "assets/sala04/just-the-way-you-are.mp3", link: null,
-        dedication: "Me encantas tal como eres, incluso cuando tú misma lo olvidas." },
-      { id: "cancion-juntos", near: 5, title: "Perfect", artist: "Ed Sheeran", cover: null, audio: "assets/sala04/perfect.mp3", link: null,
-        dedication: "Un baile contigo y todos los días que quiero compartir a tu lado." }
+      { id: "made-for-me", angle: -38, title: "made for me", artist: "JVKE y ZVC", cover: null, audio: "assets/ani/sala04/made-for-me.mp3", link: null,
+        dedication: "Hay canciones que parecen escritas para alguien. Esta me hace pensar en ti." },
+      { id: "mai", angle: 0, title: "M.A.I", artist: "Milo J", cover: null, audio: "assets/ani/sala04/mai.mp3", link: null,
+        dedication: "Cada vez que la escucho, apareces tú." },
+      { id: "nina-bonita", angle: 38, title: "Niña bonita", artist: "Binomio de Oro de América", cover: null, audio: "assets/ani/sala04/nina-bonita.mp3", link: null,
+        dedication: "Porque así te veo: una niña bonita, por dentro y por fuera." }
     ]
   },
   /* Sala 05. Cinco planes que {sender} quiere vivir contigo, cada uno como una obra por crear.
