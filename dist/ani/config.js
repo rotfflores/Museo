@@ -202,6 +202,9 @@ window.MUSEUM_CONFIG = {
       { id: "tantas-formas", title: "Tantas formas de ser hermosa", phrase: "Única, básica pero bella.",
         dedication: "Única, básica pero bella, fina pero humilde. Tienes tantas formas de ser hermosa, y todas me encantan cada día más.",
         photo: "assets/ani/sala04/tantas-formas.jpg", alt: "Ani con camiseta negra, acomodándose el cabello", audio: null },
+      { id: "esa-calma", title: "Esa calma tuya", phrase: "Lo que admiro de ti.",
+        dedication: "Admiro esa calma que le transmites a todos, aunque a veces se te salga lo loquita 😜. Ese amor por tus mascotas y esa paz que muestras, aunque tengas tus días complicados. Aun así, sigues siendo tú.",
+        photo: "assets/ani/sala04/esa-calma.jpg", alt: "Ani dormida junto a su gato blanco", audio: null },
       { id: "frente-al-mar", title: "Tu luz", phrase: "Hasta un cielo nublado se ve bonito contigo.",
         dedication: "Frente al mar, con el cielo nublado, y aun así eras lo que más brillaba. Así te veo yo.",
         photo: "assets/ani/sala04/frente-al-mar.jpg", alt: "Ani en la playa al atardecer, con blusa lila, bajo una hilera de focos", audio: null }
@@ -213,11 +216,11 @@ window.MUSEUM_CONFIG = {
     },
     /* "angle" en grados coloca cada canción alrededor del ábside (0 es el fondo). */
     songs: [
-      { id: "made-for-me", angle: -36, title: "made for me", artist: "JVKE y ZVC", cover: null, audio: "assets/ani/sala04/made-for-me.mp3", link: null,
+      { id: "made-for-me", angle: -48, title: "made for me", artist: "JVKE y ZVC", cover: null, audio: "assets/ani/sala04/made-for-me.mp3", link: null,
         dedication: "Hay canciones que parecen escritas para alguien. Esta me hace pensar en ti." },
-      { id: "mai", angle: 36, title: "M.A.I", artist: "Milo J", cover: null, audio: "assets/ani/sala04/mai.mp3", link: null,
+      { id: "mai", angle: 0, title: "M.A.I", artist: "Milo J", cover: null, audio: "assets/ani/sala04/mai.mp3", link: null,
         dedication: "Cada vez que la escucho, apareces tú." },
-      { id: "nina-bonita", angle: 100, title: "Niña bonita", artist: "Binomio de Oro de América", cover: null, audio: "assets/ani/sala04/nina-bonita.mp3", link: null,
+      { id: "nina-bonita", angle: 48, title: "Niña bonita", artist: "Binomio de Oro de América", cover: null, audio: "assets/ani/sala04/nina-bonita.mp3", link: null,
         dedication: "Porque así te veo: una niña bonita, por dentro y por fuera." }
     ]
   },
