@@ -234,7 +234,7 @@ window.MUSEUM_CONFIG = {
     completionMessage: "Todavía quedan muchas cosas por vivir. Esta sala ya tiene su sello.",
     clue: {
       id: "future-compass",
-      message: "No conozco cada paso que viene, pero con Dios por delante quiero caminar hacia ti.",
+      message: "No sabemos cada paso que viene, pero podemos elegir hacia dónde caminar juntos, con Dios con nosotros por delante.",
       hint: "Ve a la mesa del libro y rodéala por la izquierda: bajo el borde de ese costado brilla una brújula dorada. Tócala."
     },
     book: {
