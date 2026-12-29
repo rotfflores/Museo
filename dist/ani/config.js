@@ -157,7 +157,7 @@ window.MUSEUM_CONFIG = {
     completionMessage: "Lo pequeño también puede decir mucho. Ya tienes el sello de esta sala.",
     clue: {
       id: "little-things-flower",
-      message: "Los detalles también guardan secretos. Has encontrado otra parte de la sorpresa.",
+      message: "Los detalles más bellos también guardan sorpresas, yo descubriré las tuyas.",
       hint: "Ve a la mesa redonda del centro y rodéala por la derecha: en el borde que mira hacia la derecha brilla una florecita dorada. Tócala."
     },
     /* Objetos hechos para Ani: salchipapa, songs, whiteHeart, swan, gameLogo, bible. */
