@@ -491,36 +491,37 @@ function showLetter(source=$('#artwork-stage'),after=null) {
   $('.letter-sheet')?.closest('#dialog-content')?.scrollTo?.(0,0);
 }
 
-/* La pregunta: aparece al cerrar la carta. Cada «No» hace crecer el «Sí» y cambia de texto; al final los dos dicen «Sí». */
+/* La pregunta: aparece al cerrar la carta, pintada en un cuadro. Los primeros «No» se toman como broma y cambian de texto;
+   después del último, el «No» es definitivo y se respeta. El «Sí» nunca es obligatorio. */
 const ANSWER_KEY=`museo-${config.id}-respuesta`;
+function frameMarkup(inner,extra=''){return `<div class="question-painting ${extra}"><div class="question-canvas">${inner}</div></div><p class="question-plaque">${escape(text(room.question.plaque||'Una pregunta para ti'))}</p>`;}
 function askQuestion(after) {
   const ask=room.question,tries=ask.noReplies||[];let count=0,finished=false;
-  Museum.openContent({className:'final-question',source:$('#artwork-stage'),onClose:()=>{if(!finished){finished=true;after?.();}},html:`<div class="question-card">
+  const done=()=>{if(!finished){finished=true;after?.();}};
+  Museum.openContent({className:'final-question',source:$('#artwork-stage'),onClose:done,html:frameMarkup(`
     <p class="eyebrow">${escape(text(ask.eyebrow||'UNA PREGUNTA PARA TI'))}</p>
-    <h2 id="dialog-title">${escape(text(ask.text))}</h2>
     ${ask.intro?`<p class="question-intro">${escape(text(ask.intro))}</p>`:''}
-    <div class="question-buttons"><button id="answer-yes" class="button primary question-yes" type="button">${escape(ask.yes||'Sí')}</button><button id="answer-no" class="button secondary question-no" type="button">${escape(ask.no||'No')}</button></div>
-  </div>`});
+    <h2 id="dialog-title">${escape(text(ask.text))}</h2>
+    <div class="question-buttons"><button id="answer-yes" class="button primary question-yes" type="button">${escape(ask.yes||'Sí')}</button><button id="answer-no" class="button secondary question-no" type="button">${escape(ask.no||'No')}</button></div>`)});
   const yes=$('#answer-yes'),no=$('#answer-no');
-  const sayYes=()=>{try{localStorage.setItem(ANSWER_KEY,new Date().toISOString());}catch{/* Sin almacenamiento. */}buzz([30,60,30,60,80]);celebrate(after,()=>{finished=true;});};
-  yes.addEventListener('click',sayYes);
+  const save=value=>{try{localStorage.setItem(ANSWER_KEY,JSON.stringify({answer:value,at:new Date().toISOString()}));}catch{/* Sin almacenamiento. */}};
+  yes.addEventListener('click',()=>{save('si');buzz([30,60,30,60,80]);finished=true;answered('yes',after);});
   no.addEventListener('click',()=>{
-    if(no.dataset.yes){sayYes();return;}
     count++;buzz(12);
-    yes.style.setProperty('--grow',String(1+count*.28));
-    if(count<=tries.length){no.textContent=tries[count-1];no.classList.remove('question-wiggle');void no.offsetWidth;no.classList.add('question-wiggle');}
-    if(count>tries.length){no.textContent=ask.yes||'Sí';no.dataset.yes='1';no.classList.replace('secondary','primary');}
+    if(count>tries.length){save('no');finished=true;answered('no',after);return;}
+    yes.style.setProperty('--grow',String(1+count*.18));
+    no.textContent=tries[count-1];no.classList.remove('question-wiggle');void no.offsetWidth;no.classList.add('question-wiggle');
   });
 }
-function celebrate(after,markDone) {
-  const ask=room.question;markDone();
-  Museum.openContent({className:'final-question',source:$('#artwork-stage'),onClose:()=>after?.(),html:`<div class="question-card question-done">
-    <div class="question-hearts" aria-hidden="true">${Array.from({length:24},(_,i)=>`<span style="--x:${(i*37)%100}%;--d:${(i%6)*.35}s;--s:${.7+(i%4)*.25}">${i%3?'♥':'🤍'}</span>`).join('')}</div>
-    <p class="eyebrow">${escape(text(ask.yesEyebrow||'DIJISTE QUE SÍ'))}</p>
-    <h2 id="dialog-title">${escape(text(ask.yesTitle||'¡Gracias por decir que sí!'))}</h2>
-    <p class="question-intro">${escape(text(ask.yesMessage||''))}</p>
-    <div class="question-buttons"><button id="answer-continue" class="button primary" type="button">${escape(ask.continueLabel||'Continuar')}</button></div>
-  </div>`});
+function answered(kind,after) {
+  const ask=room.question,r=kind==='yes'?{face:ask.yesFace,eyebrow:ask.yesEyebrow,title:ask.yesTitle,message:ask.yesMessage}:{face:ask.noFace,eyebrow:ask.noEyebrow,title:ask.noTitle,message:ask.noMessage};
+  Museum.openContent({className:'final-question',source:$('#artwork-stage'),onClose:()=>after?.(),html:frameMarkup(`
+    ${kind==='yes'?`<div class="question-hearts" aria-hidden="true">${Array.from({length:18},(_,i)=>`<span style="--x:${(i*37)%100}%;--d:${(i%6)*.35}s;--s:${.7+(i%4)*.25}">${i%3?'♥':'🤍'}</span>`).join('')}</div>`:''}
+    ${r.face?`<p class="question-face" aria-hidden="true">${escape(r.face)}</p>`:''}
+    <p class="eyebrow">${escape(text(r.eyebrow||''))}</p>
+    <h2 id="dialog-title">${escape(text(r.title||''))}</h2>
+    <p class="question-intro">${escape(text(r.message||''))}</p>
+    <div class="question-buttons"><button id="answer-continue" class="button primary" type="button">${escape(ask.continueLabel||'Continuar')}</button></div>`,'question-done')});
   $('#answer-continue').addEventListener('click',()=>Museum.closeOverlay());
 }
 // La vitrina: símbolos de las pistas encontradas; con las cinco, «Abrir mi sorpresa».

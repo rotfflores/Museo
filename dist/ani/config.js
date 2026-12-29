@@ -299,20 +299,29 @@ window.MUSEUM_CONFIG = {
       audio: null, audioLabel: "Escuchar mi voz"
     },
     /* La pregunta aparece al cerrar la carta. Cada «No» cambia de texto y hace crecer el «Sí»; al final los dos dicen «Sí». */
+    /* La pregunta aparece al cerrar la carta, en un cuadro. Los tres primeros «No» cambian de texto (en broma);
+       el cuarto es un «No» definitivo y se respeta. */
     question: {
+      plaque: "Una pregunta para ti",
       eyebrow: "UNA PREGUNTA PARA TI",
-      text: "{recipient}, ¿quieres ser mi novia?",
+      intro: "No quiero apurarte, pero sí me nace preguntarte:",
+      text: "¿Tú también sientes que esto va en serio y que vale la pena seguir conociéndonos con miras a algo más?",
       yes: "Sí", no: "No",
       noReplies: ["¿Segura?", "Piénsalo bien", "¿De verdad?"],
+      yesFace: "😊",
       yesEyebrow: "DIJISTE QUE SÍ",
       yesTitle: "¡Me haces muy feliz!",
-      yesMessage: "Gracias por decir que sí. Prometo cuidarte en tus días buenos y en los malos, y caminar contigo siempre con la guía de Dios.",
+      yesMessage: "Gracias por darme el chance. Vamos a intentarlo paso a paso, sin prisa y con Dios por delante.",
+      noFace: "🤍",
+      noEyebrow: "GRACIAS POR TU SINCERIDAD",
+      noTitle: "Lo respeto de corazón",
+      noMessage: "Gracias por ser honesta conmigo y por recorrer este museo. Lo que hay en cada sala sigue siendo tuyo.",
       continueLabel: "Continuar"
     },
     video: null,
     vitrine: {
       title: "Una sorpresa para ti",
-      message: "Una salida a ese restaurante del que te hablé, cuando tú quieras. Será la primera de muchas, con Dios mediante.",
+      message: "Si tu respuesta ha sido sí, tengo planeado ir a Colombia entre el 21 o 22 hasta el 28 de enero, para tu cumpleaños, y pasarla muy bien juntos 🥹. Conocer a tu familia y todo lo que me puedas enseñar de Colombia jsjs, aunque sé que no sales mucho.",
       kind: "Una invitación especial",
       date: "", place: "", instructions: "",
       photo: null, photoAlt: ""
