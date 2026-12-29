@@ -39,7 +39,7 @@ window.MUSEUM_CONFIG = {
     { id: "little-things", title: "Pequeñas cosas, grandes recuerdos.", route: "little-things-room.js", piecesFrom: "littleThingsRoom" },
     { id: "you", title: "Así te veo yo.", route: "you-room.js", piecesFrom: "youRoom" },
     { id: "future", title: "Planes que sueño contigo.", route: "future-room.js", piecesFrom: "futureRoom" },
-    { id: "artwork", title: "Una obra para ti.", route: null, piecesFrom: "artworkRoom", requires: ["beginning", "moments", "little-things", "you", "future"] }
+    { id: "artwork", title: "Una obra para ti.", route: "artwork-room.js", piecesFrom: "artworkRoom", requires: ["beginning", "moments", "little-things", "you", "future"] }
   ],
   /* Las pistas tienen su propio contador; no son requisitos para los sellos. */
   clueIds: ["beginning-key", "moments-camera", "little-things-flower", "you-star", "future-compass"],
@@ -274,42 +274,50 @@ window.MUSEUM_CONFIG = {
      (una ruta ya usada en otra sala no vuelve a contar). Deja en null o "" lo que no quieras mostrar. */
   artworkRoom: {
     title: "Una obra para ti",
-    subtitle: "Después de recorrer nuestra historia, hay algo más que quiero decirte.",
-    completionTitle: "Has recorrido nuestro museo",
-    completionMessage: "La visita termina aquí. Nuestra historia continúa.",
+    subtitle: "Después de todo este recorrido, hay algo que quiero decirte.",
+    completionTitle: "Has recorrido tu museo",
+    completionMessage: "La visita termina aquí. Esta historia apenas empieza.",
     centerpiece: {
-      id: "obra-final", plaque: "Nuestra historia sigue",
-      photo: "assets/sala06/obra-final-atardecer.jpg", alt: "Pareja abrazada de espaldas frente al mar durante un atardecer",
-      credit: {author: "Roshan Fotowala", url: "https://www.pexels.com/photo/couple-embracing-on-a-beach-at-sunset-15716670/"},
-      /* Cambia "celebration" en la parte superior (por ejemplo "Nuestro sexto mes juntos") y adapta la dedicatoria. */
-      dedication: "Este museo tiene un poco de lo que hemos vivido, pero hay mucho que ninguna sala podría guardar. Gracias por compartir tu tiempo, tu cariño y tu historia conmigo. Feliz aniversario. Me hace ilusión todo lo que todavía nos espera."
+      id: "obra-final", plaque: "Para ti",
+      photo: "assets/ani/sala04/frente-al-mar.jpg", alt: "Ani frente al mar",
+      credit: null,
+      dedication: "Recorriste cada sala, y en cada una había un pedacito de lo que me haces sentir. Lo que sigue ya no cabe en un cuadro: por eso te escribí una carta."
     },
     letter: {
       id: "carta",
       greeting: "{recipient}:",
       body: [
-        "Quería regalarte algo que pudieras recorrer, porque nuestra historia está hecha de muchos momentos.",
-        "Mientras preparaba este museo, recordé cómo empezamos, las cosas pequeñas que compartimos y todo lo que admiro de ti. Me hizo feliz darme cuenta de cuántos recuerdos hemos construido.",
-        "Gracias por las conversaciones, las risas y el tiempo juntos. Espero que al visitar estas salas hayas sentido el cariño con el que elegí cada detalle.",
-        "Feliz aniversario. Todavía tengo muchas ganas de seguir creando recuerdos contigo."
+        "Quise regalarte algo que pudieras recorrer, porque lo que siento por ti no me cabía en un mensaje.",
+        "Desde el 21 de noviembre no he dejado de pensarte. Me encanta cómo eres sin filtros, tu calma, tu risa y esa forma tan tuya de hacer bonitos los días, aunque todavía nos separe una pantalla.",
+        "No sé todo lo que viene, pero sí sé lo que quiero: conocerte más, cuidarte, ir en serio contigo y caminar a tu lado con Dios por delante.",
+        "Por eso hoy quiero preguntarte algo."
       ],
-      closing: "Con amor,",
+      closing: "Con todo mi cariño,",
       signature: "{sender}.",
-      /* Narración opcional, por ejemplo assets/sala06/mi-voz.mp3. */
       audio: null, audioLabel: "Escuchar mi voz"
     },
-    /* Dedicatoria audiovisual opcional: { src: "assets/sala06/dedicatoria.mp4", poster: null, title: "..." }. */
+    /* La pregunta aparece al cerrar la carta. Cada «No» cambia de texto y hace crecer el «Sí»; al final los dos dicen «Sí». */
+    question: {
+      eyebrow: "UNA PREGUNTA PARA TI",
+      text: "{recipient}, ¿quieres ser mi novia?",
+      yes: "Sí", no: "No",
+      noReplies: ["¿Segura?", "Piénsalo bien", "¿De verdad?"],
+      yesEyebrow: "DIJISTE QUE SÍ",
+      yesTitle: "¡Me haces muy feliz!",
+      yesMessage: "Gracias por decir que sí. Prometo cuidarte en tus días buenos y en los malos, y caminar contigo siempre con la guía de Dios.",
+      continueLabel: "Continuar"
+    },
     video: null,
     vitrine: {
-      title: "Una cita para seguir escribiendo nuestra historia",
-      message: "Este regalo incluye una tarde para nosotros: tu comida favorita, una película que elijas y tiempo para disfrutar juntos.",
+      title: "Una sorpresa para ti",
+      message: "Una salida a ese restaurante del que te hablé, cuando tú quieras. Será la primera de muchas, con Dios mediante.",
       kind: "Una invitación especial",
       date: "", place: "", instructions: "",
       photo: null, photoAlt: ""
     },
     card: {
-      phrase: "Nuestra historia merece su propio museo",
-      fileName: "nuestro-museo-recuerdo.png"
+      phrase: "Hay cosas que merecen su propio museo",
+      fileName: "museo-para-ani.png"
     }
   }
 };
