@@ -515,7 +515,7 @@ videoControls.addEventListener('keydown',event=>{if(event.key==='Escape'){event.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)playback?.video.pause();});
 function openClue(source=$('#moments-stage')) {
   const added=Museum.findClue(room.clue.id);buzz(14);
-  showNote({eyebrow:added?'PISTA ENCONTRADA':'UNA PISTA YA ENCONTRADA',title:'Una cámara diminuta',source,body:`<p class="room-note-description">Una pequeña cámara dorada, escondida en el muro de «La belleza de lo cotidiano».</p><p class="room-note-dedication">${escape(room.clue.message)}</p><p class="room-note-reward" role="status">Pistas encontradas: ${Museum.getProgress().clues.length} de ${config.clueIds.length}</p>`});
+  showNote({eyebrow:added?'PISTA ENCONTRADA':'UNA PISTA YA ENCONTRADA',title:'Una cámara diminuta',source,body:`<p class="room-note-description">Una pequeña cámara dorada, escondida en el muro de «Del otro lado de la pantalla».</p><p class="room-note-dedication">${escape(room.clue.message)}</p><p class="room-note-reward" role="status">Pistas encontradas: ${Museum.getProgress().clues.length} de ${config.clueIds.length}</p>`});
   updateProgress();
 }
 // Sello: una animación breve, como la de la sala 01, con el mensaje de la sala.

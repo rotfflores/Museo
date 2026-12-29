@@ -53,8 +53,8 @@ window.MUSEUM_CONFIG = {
     clue: {
       id: "beginning-key",
       position: [-4.65, 1.7, -4.7],
-      message: "Toda historia tiene un comienzo. Has encontrado el nuestro.",
-      hint: "Busca junto a la columna izquierda, al fondo de la sala. En sus detalles dorados hay algo que puede abrir nuevas historias."
+      message: "Es mi promesa: ir en serio contigo, en tus momentos buenos y en los malos, sin mirar atrás y siempre con la guía de Dios.",
+      hint: "Busca junto a la columna izquierda, al fondo de la sala. Entre sus detalles dorados te espera un corazón blanco."
     },
     symbolicObject: { type: "interlocked-rings", color: "#c9a564", secondColor: "#b48b56" },
     /* El orden de esta lista es el del recorrido. La captura va a la vitrina, la foto al marco del fondo
@@ -105,7 +105,7 @@ window.MUSEUM_CONFIG = {
     zones: ["Palabras sinceras", "Del otro lado de la pantalla", "Siempre tú"],
     clue: {
       id: "moments-camera",
-      message: "Hay instantes que merecen quedarse con nosotros. Has encontrado otra parte de la sorpresa.",
+      message: "Hay retratos tuyos que no saldrán de mi cabeza ni de mi corazón.",
       hint: "Al entrar a «Del otro lado de la pantalla», busca un pequeño detalle dorado en el muro derecho."
     },
     exhibits: [

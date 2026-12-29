@@ -46,7 +46,7 @@ function setTarget(target) {
   selected=target;
   // Sin pieza a la vista, la píldora muestra la introducción de la sala.
   $('#target-name').textContent=target ? target.id==='key' ? 'Un pequeño detalle dorado' : target.id==='exit' ? 'La puerta al vestíbulo' : room.exhibits[target.index].title : room.introduction;
-  $('#view-memory').textContent=target?target.id==='key'?'Recoger la llave':target.id==='exit'?'Volver al vestíbulo':`Ver el recuerdo: ${room.exhibits[target.index].title}`:'Ir al recuerdo más cercano';
+  $('#view-memory').textContent=target?target.id==='key'?'Tomar el corazón':target.id==='exit'?'Volver al vestíbulo':`Ver el recuerdo: ${room.exhibits[target.index].title}`:'Ir al recuerdo más cercano';
   $('#gallery-stage').dataset.target=target?.id||'';
 }
 function fallbackMode() {
@@ -268,12 +268,15 @@ function buildRoom() {
   // Llave pequeña, integrada en el detalle de una columna; siempre accesible.
   const position=room.clue.position;
   const keyGroup=new THREE.Group();keyGroup.position.set(THREE.MathUtils.clamp(position[0],-4.7,4.7),THREE.MathUtils.clamp(position[1],.9,2.1),THREE.MathUtils.clamp(position[2],-4.75,4.5));
-  const keyBow=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,8,20),gold);keyBow.position.y=.17;keyGroup.add(keyBow);
-  const shaft=new THREE.Mesh(new THREE.BoxGeometry(.027,.25,.025),gold);shaft.position.y=-.02;keyGroup.add(shaft);
-  for(const y of [-.09,-.14]){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.026,.025),gold);tooth.position.set(.03,y,0);keyGroup.add(tooth);}
+  // Para Ani la pista es un corazón blanco: la promesa de ir en serio.
+  const heartShape=new THREE.Shape();heartShape.moveTo(0,-.1);heartShape.bezierCurveTo(-.02,-.07,-.13,-.02,-.13,.05);heartShape.bezierCurveTo(-.13,.12,-.04,.14,0,.07);heartShape.bezierCurveTo(.04,.14,.13,.12,.13,.05);heartShape.bezierCurveTo(.13,-.02,.02,-.07,0,-.1);
+  const heartMaterial=new THREE.MeshStandardMaterial({color:'#fbf8f2',roughness:.3,metalness:.05,emissive:'#fff6e6',emissiveIntensity:.15});
+  const heartGeometry=new THREE.ExtrudeGeometry(heartShape,{depth:.04,bevelEnabled:true,bevelThickness:.02,bevelSize:.018,bevelSegments:4,curveSegments:24});heartGeometry.center();
+  const heartMesh=new THREE.Mesh(heartGeometry,heartMaterial);heartMesh.scale.setScalar(1.25);keyGroup.add(heartMesh);
+  const heartRim=new THREE.Mesh(new THREE.TorusGeometry(.2,.008,8,40),gold);heartRim.position.z=-.03;keyGroup.add(heartRim);
   scene.add(keyGroup);
   const keyHit=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8),new THREE.MeshBasicMaterial({visible:false}));keyHit.position.copy(keyGroup.position);scene.add(keyHit);
-  const keyTarget={id:'key',focus:keyGroup.position.clone(),approach:{x:keyGroup.position.x*.77,z:keyGroup.position.z+1.3},hits:[keyHit],marker:null,glow:[gold],lift:keyGroup,rise:[0,.04,0],halo:[keyGroup.position.x,keyGroup.position.y,keyGroup.position.z,.7]};targets.push(keyTarget);
+  const keyTarget={id:'key',focus:keyGroup.position.clone(),approach:{x:keyGroup.position.x*.77,z:keyGroup.position.z+1.3},hits:[keyHit],marker:null,glow:[gold,heartMaterial],lift:keyGroup,rise:[0,.04,0],halo:[keyGroup.position.x,keyGroup.position.y,keyGroup.position.z,.7]};targets.push(keyTarget);
   // Puerta de regreso al vestíbulo: detrás de la cámara, en el muro por donde se entra.
   {
     const door=new THREE.Group();door.position.set(0,0,5.76);door.rotation.y=Math.PI;scene.add(door);
@@ -490,7 +493,7 @@ function openPiece(index,source=$('#gallery-stage')) {
 }
 function openKey(source=$('#gallery-stage')) {
   const added=Museum.findClue(room.clue.id);buzz(14);
-  showNote({eyebrow:added?'PISTA ENCONTRADA':'TU PRIMERA LLAVE',title:'La llave del comienzo',source,body:`<p class="room-note-description">Una pequeña llave dorada: la primera de cinco pistas para la vitrina secreta.</p><p class="room-note-dedication">${escape(room.clue.message)}</p><p class="room-note-reward" role="status">Pistas encontradas: ${Museum.getProgress().clues.length} de 5</p>`});
+  showNote({eyebrow:added?'PISTA ENCONTRADA':'TU PRIMERA PISTA',title:'Una promesa',source,body:`<p class="room-note-description">Un pequeño corazón blanco: la primera de cinco pistas para la vitrina secreta.</p><p class="room-note-dedication">${escape(room.clue.message)}</p><p class="room-note-reward" role="status">Pistas encontradas: ${Museum.getProgress().clues.length} de 5</p>`});
   updateProgress();
 }
 // Al llegar a la puerta, las hojas se abren y la misma transición del botón Vestíbulo lleva de regreso.
