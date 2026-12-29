@@ -279,7 +279,7 @@ window.MUSEUM_CONFIG = {
     completionMessage: "La visita termina aquí. Esta historia apenas empieza.",
     centerpiece: {
       id: "obra-final", plaque: "Para ti",
-      photo: "assets/ani/sala04/frente-al-mar.jpg", alt: "Ani frente al mar",
+      photo: "assets/ani/sala04/obra-central.jpg", alt: "Ani guiñando un ojo, abrigada con una cobija",
       credit: null,
       eyebrow: "Apaete de Anibia · Mi primer regalo, promesa de todos los que vendrán",
       date: "1 de enero de 2027",
