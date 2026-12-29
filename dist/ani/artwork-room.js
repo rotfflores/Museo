@@ -440,8 +440,8 @@ function openPiece(source=$('#artwork-stage')) {
   showPiece(source);
 }
 function showPiece(source=$('#artwork-stage')) {
-  showNote({eyebrow:`${config.couple} · ${config.celebration}`.toUpperCase(),title:room.title,source,art:true,body:`
-    <p class="room-note-description">${escape(config.date||'')}</p>
+  showNote({eyebrow:(piece.eyebrow?text(piece.eyebrow):`${config.couple} · ${config.celebration}`).toUpperCase(),title:room.title,source,art:true,body:`
+    <p class="room-note-description">${escape(piece.date||config.date||'')}</p>
     <p class="room-note-dedication">${escape(text(piece.dedication||''))}</p>
     <div class="future-actions">${piece.photo?'<button id="artwork-photo" class="button secondary" type="button">Ver la fotografía</button>':''}${video?.src?'<button id="artwork-video" class="button primary" type="button">Tengo algo más que decirte</button>':''}</div>
     ${letterRead()?'':'<p class="future-choice-note">Sobre el escritorio te espera una carta.</p>'}`});
@@ -451,7 +451,7 @@ function showPiece(source=$('#artwork-stage')) {
 function openPhoto(source) {
   const pose=returnPose;
   Museum.openContent({className:'moments-photo',source,onClose:()=>{if(!$('#artwork-screen').hidden&&revealed()){returnPose=pose;showPiece();}},
-    html:`<figure class="moments-photo-figure"><img src="${escape(piece.photo)}" alt="${escape(piece.alt||room.title)}" decoding="async"><figcaption><p class="eyebrow">${escape(`${config.couple} · ${config.celebration}`)}</p><h2 id="dialog-title">${escape(room.title)}</h2><p>${escape(text(piece.dedication||''))}</p></figcaption></figure>`});
+    html:`<figure class="moments-photo-figure"><img src="${escape(piece.photo)}" alt="${escape(piece.alt||room.title)}" decoding="async"><figcaption><p class="eyebrow">${escape(piece.eyebrow?text(piece.eyebrow):`${config.couple} · ${config.celebration}`)}</p><h2 id="dialog-title">${escape(room.title)}</h2><p>${escape(text(piece.dedication||''))}</p></figcaption></figure>`});
   const image=$('.moments-photo img');
   image?.addEventListener('error',()=>{const replacement=document.createElement('p');replacement.className='missing-memory-image';replacement.textContent='Esta fotografía no está disponible por ahora.';image.replaceWith(replacement);},{once:true});
 }

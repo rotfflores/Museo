@@ -281,7 +281,9 @@ window.MUSEUM_CONFIG = {
       id: "obra-final", plaque: "Para ti",
       photo: "assets/ani/sala04/frente-al-mar.jpg", alt: "Ani frente al mar",
       credit: null,
-      dedication: "Recorriste cada sala, y en cada una había un pedacito de lo que me haces sentir. Lo que sigue ya no cabe en un cuadro: por eso te escribí una carta."
+      eyebrow: "Apaete de Anibia · Mi primer regalo, promesa de todos los que vendrán",
+      date: "1 de enero de 2027",
+      dedication: "Este museo tiene un poco de todas las cosas que hemos pasado, aún con nuestra distancia y desconocimiento, pero también es un poco de todo lo que en un futuro construiremos en el nombre poderoso de Dios, con esfuerzo y con fe. Son cosas que puedo guardar, detalles bellos que nunca se perderán y, más que nada, la dicha de que seas parte de mi 2027. Feliz año nuevo. Me hace ilusión todo lo que nos puede preparar el futuro, pero todavía toca esperar e ir paso a paso."
     },
     letter: {
       id: "carta",
