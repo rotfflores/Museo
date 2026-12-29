@@ -59,7 +59,7 @@
     labels.room='04 <span class="footer-line"></span> AQUÍ COMENZÓ TODO';
     labels.moments='05 <span class="footer-line"></span> MOMENTOS QUE SE QUEDARON';
     labels.you='07 <span class="footer-line"></span> ASÍ TE VEO YO';
-    labels.future='08 <span class="footer-line"></span> LO QUE TODAVÍA NOS ESPERA';
+    labels.future='08 <span class="footer-line"></span> PLANES QUE SUEÑO CONTIGO';
     labels.artwork='09 <span class="footer-line"></span> UNA OBRA PARA TI';
     labels['little-things']='06 <span class="footer-line"></span> PEQUEÑAS COSAS, GRANDES RECUERDOS';
     $('#stage-label').innerHTML = labels[next];
