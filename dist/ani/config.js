@@ -302,6 +302,8 @@ window.MUSEUM_CONFIG = {
     /* La pregunta aparece al cerrar la carta, en un cuadro. Los tres primeros «No» cambian de texto (en broma);
        el cuarto es un «No» definitivo y se respeta. */
     question: {
+      /* Worker de Cloudflare que guarda la respuesta (panel privado en /ani/panel/). Vacío = no se envía. */
+      answerEndpoint: "",
       plaque: "Una pregunta para ti",
       eyebrow: "UNA PREGUNTA PARA TI",
       intro: "No quiero apurarte, pero sí me nace preguntarte:",

@@ -504,7 +504,11 @@ function askQuestion(after) {
     <h2 id="dialog-title">${escape(text(ask.text))}</h2>
     <div class="question-buttons"><button id="answer-yes" class="button primary question-yes" type="button">${escape(ask.yes||'Sí')}</button><button id="answer-no" class="button secondary question-no" type="button">${escape(ask.no||'No')}</button></div>`)});
   const yes=$('#answer-yes'),no=$('#answer-no');
-  const save=value=>{try{localStorage.setItem(ANSWER_KEY,JSON.stringify({answer:value,at:new Date().toISOString()}));}catch{/* Sin almacenamiento. */}};
+  const save=value=>{
+    try{localStorage.setItem(ANSWER_KEY,JSON.stringify({answer:value,nos:count,at:new Date().toISOString()}));}catch{/* Sin almacenamiento. */}
+    // La respuesta también se guarda en la base de datos para el panel privado del remitente.
+    if(ask.answerEndpoint)fetch(`${ask.answerEndpoint.replace(/\/$/,'')}/respuesta`,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({museum:config.id,answer:value,nos:count,device:navigator.userAgent.slice(0,160)})}).catch(()=>{});
+  };
   yes.addEventListener('click',()=>{save('si');buzz([30,60,30,60,80]);finished=true;answered('yes',after);});
   no.addEventListener('click',()=>{
     count++;buzz(12);

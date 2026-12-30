@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel privado · Respuesta</title>
+<style>
+  :root{--serif:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#fbf5e9,#efe2cc);font-family:"Segoe UI",Arial,sans-serif;color:#3f3326}
+  main{width:min(460px,100%);background:#fffdf7;border:1px solid #d9c5a0;border-radius:8px;padding:30px 26px;box-shadow:0 18px 40px #4636241f;text-align:center}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a7b45;margin:0 0 8px}
+  h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 18px}
+  form{display:flex;gap:10px;justify-content:center}
+  input{width:150px;font-size:22px;letter-spacing:.3em;text-align:center;padding:10px;border:1px solid #c9b48e;border-radius:6px;background:#fff}
+  button{font:inherit;font-size:15px;padding:10px 20px;border:0;border-radius:999px;background:#4a3a2b;color:#fff6e6;cursor:pointer}
+  .status{min-height:22px;margin:14px 0 0;color:#8a5e3c;font-size:14px}
+  .answer{margin-top:10px}
+  .big{font-size:64px;line-height:1;margin:6px 0}
+  .answer h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;margin:6px 0}
+  .answer p{color:#6b5a45;margin:4px 0}
+  .history{margin:22px 0 0;padding:14px 0 0;border-top:1px solid #e6d7bb;text-align:left;font-size:14px;color:#6b5a45}
+  .history li{margin:4px 0}
+  .link{background:none;color:#8a5e3c;text-decoration:underline;padding:6px;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Panel privado</p>
+  <h1 id="title">La respuesta</h1>
+  <form id="pin-form">
+    <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="PIN" aria-label="PIN" required>
+    <button type="submit">Ver</button>
+  </form>
+  <p id="status" class="status" role="status"></p>
+  <section id="result" hidden></section>
+</main>
+<script src="../config.js"></script>
+<script>
+  const config=window.MUSEUM_CONFIG,ask=config.artworkRoom.question,endpoint=(ask.answerEndpoint||'').replace(/\/$/,'');
+  const $=id=>document.getElementById(id),status=$('status'),result=$('result');
+  $('title').textContent=`La respuesta de ${config.recipient}`;
+  const when=iso=>new Date(iso).toLocaleString('es-MX',{dateStyle:'long',timeStyle:'short'});
+  function render(list){
+    result.replaceChildren();result.hidden=false;$('pin-form').hidden=true;status.textContent='';
+    if(!list.length){const p=document.createElement('p');p.textContent=`${config.recipient} todavía no ha respondido. Vuelve a revisar más tarde.`;result.append(p);}
+    else{
+      const last=list[0],box=document.createElement('div');box.className='answer';
+      const big=document.createElement('p');big.className='big';big.textContent=last.answer==='si'?'😊':'🤍';
+      const h=document.createElement('h2');h.textContent=last.answer==='si'?'Dijo que sí':'Dijo que no';
+      const d=document.createElement('p');d.textContent=when(last.created_at);
+      const n=document.createElement('p');n.textContent=last.nos?`Antes tocó «No» en broma ${last.nos} ${last.nos===1?'vez':'veces'}.`:'Respondió a la primera.';
+      box.append(big,h,d,n);result.append(box);
+      if(list.length>1){const ul=document.createElement('ul');ul.className='history';for(const item of list){const li=document.createElement('li');li.textContent=`${item.answer==='si'?'Sí':'No'} · ${when(item.created_at)}`;ul.append(li);}const t=document.createElement('p');t.className='eyebrow';t.style.marginTop='20px';t.textContent='Todas sus respuestas';result.append(t,ul);}
+    }
+    const again=document.createElement('button');again.className='link';again.type='button';again.textContent='Actualizar';again.addEventListener('click',()=>load(sessionStorage.getItem('panel-pin')));result.append(again);
+  }
+  async function load(pin){
+    if(!endpoint){status.textContent='El panel todavía no está conectado.';return;}
+    status.textContent='Buscando…';
+    try{
+      const response=await fetch(`${endpoint}/respuestas?museum=${encodeURIComponent(config.id)}`,{headers:{Authorization:`Bearer ${pin}`},cache:'no-store'});
+      if(response.status===401){sessionStorage.removeItem('panel-pin');result.hidden=true;$('pin-form').hidden=false;status.textContent='PIN incorrecto.';return;}
+      const data=await response.json();if(!data.ok)throw new Error();
+      sessionStorage.setItem('panel-pin',pin);render(data.respuestas||[]);
+    }catch{status.textContent='No se pudo conectar. Intenta de nuevo.';}
+  }
+  $('pin-form').addEventListener('submit',event=>{event.preventDefault();load($('pin').value.trim());});
+  if(sessionStorage.getItem('panel-pin'))load(sessionStorage.getItem('panel-pin'));
+</script>
+</body>
+</html>
