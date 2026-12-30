@@ -2,73 +2,136 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel privado · Respuesta</title>
+<meta name="theme-color" content="#f4f0e7">
+<title>Panel privado · El Museo de Nosotros</title>
 <style>
-  :root{--serif:Georgia,"Times New Roman",serif}
+  :root{--ivory:#f4f0e7;--paper:#fbf7ed;--ink:#443b30;--muted:#7c7263;--gold:#a18756;--line:#d7cbb7;--wood:#4c3828;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#fbf5e9,#efe2cc);font-family:"Segoe UI",Arial,sans-serif;color:#3f3326}
-  main{width:min(460px,100%);background:#fffdf7;border:1px solid #d9c5a0;border-radius:8px;padding:30px 26px;box-shadow:0 18px 40px #4636241f;text-align:center}
-  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a7b45;margin:0 0 8px}
-  h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 18px}
-  form{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-  input{width:100%;font-size:17px;padding:10px;border:1px solid #c9b48e;border-radius:6px;background:#fff}
-  button{font:inherit;font-size:15px;padding:10px 20px;border:0;border-radius:999px;background:#4a3a2b;color:#fff6e6;cursor:pointer}
-  .status{min-height:22px;margin:14px 0 0;color:#8a5e3c;font-size:14px}
-  .answer{margin-top:10px}
-  .big{font-size:64px;line-height:1;margin:6px 0}
-  .answer h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;margin:6px 0}
-  .answer p{color:#6b5a45;margin:4px 0}
-  .history{margin:22px 0 0;padding:14px 0 0;border-top:1px solid #e6d7bb;text-align:left;font-size:14px;color:#6b5a45}
-  .history li{margin:4px 0}
-  .link{background:none;color:#8a5e3c;text-decoration:underline;padding:6px;font-size:13px;margin-top:14px}
+  html,body{margin:0;min-height:100%}
+  body{min-height:100svh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% -10%,#fffaf0 0%,var(--ivory) 55%,#ebe2d1 100%);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;padding:0 18px calc(28px + env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,#ffffff0a 0 2px,#0000000a 2px 4px)}
+  header{width:min(520px,100%);display:flex;align-items:center;justify-content:space-between;padding:22px 2px 10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:9px;letter-spacing:2.4px;line-height:1.5}
+  .mark{font-family:var(--serif);font-size:30px;letter-spacing:-2px;line-height:1}.mark span{color:var(--gold);font-size:22px;vertical-align:-8px}
+  .lock{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  main{width:min(520px,100%);margin:auto 0;padding:18px 0}
+  .card{position:relative;background:linear-gradient(170deg,#fffdf7,var(--paper));border:1px solid var(--line);border-radius:4px;padding:46px clamp(22px,6vw,44px) 36px;text-align:center;box-shadow:0 24px 60px #2c22181f,0 2px 0 #fff inset;animation:rise .6s ease both}
+  .card::before{content:"";position:absolute;inset:8px;border:1px solid #e3d6bc;border-radius:2px;pointer-events:none}
+  .seal{position:absolute;top:-30px;left:50%;width:62px;height:62px;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #5a1e1a40)}
+  .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1.15;letter-spacing:-.8px;margin:0}
+  h1 em{color:#8c6d3c}
+  .lead{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px;margin:10px auto 26px;max-width:340px}
+  .rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+  form{display:grid;gap:16px;text-align:left;margin-top:6px}
+  label{display:grid;gap:6px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+  .field{position:relative}
+  input{width:100%;font:inherit;font-size:17px;letter-spacing:.3px;color:var(--ink);background:#fffefb;border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #a1875624}
+  .peek{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--gold);font-size:12px;letter-spacing:1px;padding:8px 10px;cursor:pointer}
+  .primary{margin-top:6px;font:inherit;font-size:15px;letter-spacing:.4px;padding:14px 22px;border:0;border-radius:999px;background:linear-gradient(180deg,#5a4433,var(--wood));color:#fff6e6;cursor:pointer;box-shadow:0 10px 22px #4c382833;transition:transform .15s,box-shadow .15s}
+  .primary:active{transform:translateY(1px);box-shadow:0 5px 12px #4c382833}
+  .primary[disabled]{opacity:.7}
+  .status{min-height:22px;margin:16px 0 0;color:#9a4a3a;font-size:14px;text-align:center}
+  .status.ok{color:var(--muted)}
+  /* Resultado: la respuesta en un cuadro dorado, como en la sala 6. */
+  .painting{position:relative;margin:8px auto 0;padding:16px;max-width:360px;border-radius:3px;background:linear-gradient(135deg,#f3dc9a 0%,#b98a3c 22%,#f7e3a6 45%,#9c6f2c 70%,#e8c77e 100%);box-shadow:0 18px 34px #2a1d1040,inset 0 0 0 2px #fff2c455,inset 0 0 0 7px #8a5f2560,inset 0 0 0 9px #f5dc9c}
+  .canvas{padding:28px 18px 24px;box-shadow:inset 0 0 0 3px #6e4b1e,inset 0 0 22px #5a3a1440;background:radial-gradient(ellipse at 20% 15%,#fff6dc 0%,transparent 55%),radial-gradient(ellipse at 85% 30%,#f6c9b0 0%,transparent 50%),radial-gradient(ellipse at 30% 95%,#d9c3e4 0%,transparent 55%),radial-gradient(ellipse at 90% 95%,#f3d6a4 0%,transparent 50%),#f8ead2}
+  .face{font-size:64px;line-height:1;margin:0 0 6px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+  .answer{font-family:var(--serif);font-style:italic;font-size:32px;margin:4px 0 2px}
+  .when{color:var(--muted);font-size:14px;margin:0}
+  .plaque{display:inline-block;margin:14px auto 0;padding:6px 16px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#4a3820;background:linear-gradient(180deg,#f2dc9f,#c89c52);border-radius:2px;box-shadow:0 2px 6px #3a281430}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+  .fact{border:1px solid var(--line);border-radius:10px;padding:12px 10px;background:#fffdf8}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+  .fact span{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+  .waiting{font-family:var(--serif);font-size:18px;color:var(--muted);margin:8px 0 0}
+  .waiting .hourglass{display:block;font-size:46px;margin-bottom:8px;animation:sway 2.4s ease-in-out infinite}
+  .history{margin:26px 0 0;text-align:left}
+  .history h2{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 8px;text-align:center}
+  .history ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .history li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+  .history li b{font-family:var(--serif);font-weight:400}
+  .actions{display:flex;justify-content:center;gap:18px;margin-top:22px}
+  .link{border:0;background:none;color:#8c6d3c;font:inherit;font-size:13px;letter-spacing:.4px;padding:6px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  footer{width:min(520px,100%);text-align:center;font-size:9px;letter-spacing:2px;color:#938670;padding-top:12px}
+  [hidden]{display:none!important}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+  @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){.card,.face,.waiting .hourglass{animation:none}}
 </style>
 </head>
 <body>
+<header>
+  <a class="brand" href="../" aria-label="Ir al museo"><span class="mark" aria-hidden="true">M<span>N</span></span><span>EL MUSEO<br>DE NOSOTROS</span></a>
+  <span class="lock"><span aria-hidden="true">🔒</span> Privado</span>
+</header>
 <main>
-  <p class="eyebrow">Panel privado</p>
-  <h1 id="title">La respuesta</h1>
-  <form id="pin-form">
-    <input id="user" autocomplete="username" autocapitalize="none" placeholder="Usuario" aria-label="Usuario" required>
-    <input id="pass" type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
-    <button type="submit">Entrar</button>
-  </form>
-  <p id="status" class="status" role="status"></p>
-  <section id="result" hidden></section>
+  <section class="card" id="login">
+    <img class="seal" src="../assets/museum-wax-seal.png" alt="" aria-hidden="true">
+    <p class="eyebrow">Panel privado</p>
+    <h1>La respuesta <em id="for-name">de Ani</em></h1>
+    <p class="lead">Solo tú puedes ver lo que respondió en la última sala.</p>
+    <form id="pin-form" autocomplete="on">
+      <label>Usuario<input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Contraseña<span class="field"><input id="pass" type="password" autocomplete="current-password" required><button class="peek" id="peek" type="button" aria-label="Mostrar contraseña">Ver</button></span></label>
+      <button class="primary" id="enter" type="submit">Entrar</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section class="card" id="result" hidden aria-live="polite"></section>
 </main>
+<footer>EL MUSEO DE NOSOTROS · ROTF STUDIO</footer>
 <script src="../config.js"></script>
 <script>
   const config=window.MUSEUM_CONFIG,ask=config.artworkRoom.question,endpoint=(ask.answerEndpoint||'').replace(/\/$/,'');
-  const $=id=>document.getElementById(id),status=$('status'),result=$('result');
-  $('title').textContent=`La respuesta de ${config.recipient}`;
-  const when=iso=>new Date(iso).toLocaleString('es-MX',{dateStyle:'long',timeStyle:'short'});
+  const $=id=>document.getElementById(id),status=$('status'),result=$('result'),login=$('login');
+  const KEY='panel-acceso';
+  $('for-name').textContent=`de ${config.recipient}`;
+  const el=(tag,props={},...children)=>{const node=Object.assign(document.createElement(tag),props);node.append(...children);return node;};
+  const when=iso=>new Date(iso).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+  const day=iso=>new Date(iso).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  $('peek').addEventListener('click',()=>{const p=$('pass'),show=p.type==='password';p.type=show?'text':'password';$('peek').textContent=show?'Ocultar':'Ver';});
   function render(list){
-    result.replaceChildren();result.hidden=false;$('pin-form').hidden=true;status.textContent='';
-    if(!list.length){const p=document.createElement('p');p.textContent=`${config.recipient} todavía no ha respondido. Vuelve a revisar más tarde.`;result.append(p);}
-    else{
-      const last=list[0],box=document.createElement('div');box.className='answer';
-      const big=document.createElement('p');big.className='big';big.textContent=last.answer==='si'?'😊':'🤍';
-      const h=document.createElement('h2');h.textContent=last.answer==='si'?'Dijo que sí':'Dijo que no';
-      const d=document.createElement('p');d.textContent=when(last.created_at);
-      const n=document.createElement('p');n.textContent=last.nos?`Antes tocó «No» en broma ${last.nos} ${last.nos===1?'vez':'veces'}.`:'Respondió a la primera.';
-      box.append(big,h,d,n);result.append(box);
-      if(list.length>1){const ul=document.createElement('ul');ul.className='history';for(const item of list){const li=document.createElement('li');li.textContent=`${item.answer==='si'?'Sí':'No'} · ${when(item.created_at)}`;ul.append(li);}const t=document.createElement('p');t.className='eyebrow';t.style.marginTop='20px';t.textContent='Todas sus respuestas';result.append(t,ul);}
+    login.hidden=true;result.hidden=false;result.replaceChildren();
+    result.append(el('img',{className:'seal',src:'../assets/museum-wax-seal.png',alt:''}),el('p',{className:'eyebrow',textContent:'Panel privado'}));
+    if(!list.length){
+      result.append(el('h1',{},'Todavía ',el('em',{textContent:'no responde'})),
+        el('p',{className:'waiting'},el('span',{className:'hourglass',textContent:'⏳'}),`${config.recipient} aún no llega a la pregunta. Vuelve a revisar más tarde.`));
+    }else{
+      const last=list[0],yes=last.answer==='si';
+      result.append(el('h1',{},'La respuesta ',el('em',{textContent:`de ${config.recipient}`})),el('div',{className:'rule'}),
+        el('div',{className:'painting'},el('div',{className:'canvas'},
+          el('p',{className:'face',textContent:yes?'😊':'🤍'}),
+          el('p',{className:'answer',textContent:yes?'Dijo que sí':'Dijo que no'}),
+          el('p',{className:'when',textContent:when(last.created_at)}))),
+        el('span',{className:'plaque',textContent:yes?'Te dio el chance':'Gracias por su sinceridad'}),
+        el('div',{className:'facts'},
+          el('div',{className:'fact'},el('b',{textContent:String(last.nos||0)}),el('span',{textContent:'«No» en broma'})),
+          el('div',{className:'fact'},el('b',{textContent:String(list.length)}),el('span',{textContent:list.length===1?'Respuesta':'Respuestas'}))));
+      if(list.length>1){const ol=el('ol');for(const item of list)ol.append(el('li',{},el('b',{textContent:item.answer==='si'?'Sí 😊':'No 🤍'}),el('span',{textContent:day(item.created_at)})));result.append(el('section',{className:'history'},el('h2',{textContent:'Todas sus respuestas'}),ol));}
     }
-    const again=document.createElement('button');again.className='link';again.type='button';again.textContent='Actualizar';again.addEventListener('click',()=>load(sessionStorage.getItem('panel-pin')));result.append(again);
+    const refresh=el('button',{className:'link',type:'button',textContent:'Actualizar'}),out=el('button',{className:'link',type:'button',textContent:'Cerrar sesión'});
+    refresh.addEventListener('click',()=>load(sessionStorage.getItem(KEY)));
+    out.addEventListener('click',()=>{sessionStorage.removeItem(KEY);result.hidden=true;login.hidden=false;$('pass').value='';status.textContent='';});
+    result.append(el('div',{className:'actions'},refresh,out));
   }
-  async function load(pin){
+  async function load(token){
     if(!endpoint){status.textContent='El panel todavía no está conectado.';return;}
-    status.textContent='Buscando…';
+    status.className='status ok';status.textContent='Buscando…';$('enter').disabled=true;
     try{
-      const response=await fetch(`${endpoint}/respuestas?museum=${encodeURIComponent(config.id)}`,{headers:{Authorization:`Bearer ${pin}`},cache:'no-store'});
-      if(response.status===401){sessionStorage.removeItem('panel-pin');result.hidden=true;$('pin-form').hidden=false;status.textContent='Usuario o contraseña incorrectos.';return;}
+      const response=await fetch(`${endpoint}/respuestas?museum=${encodeURIComponent(config.id)}`,{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});
+      if(response.status===401){sessionStorage.removeItem(KEY);result.hidden=true;login.hidden=false;status.className='status';status.textContent='Usuario o contraseña incorrectos.';return;}
       const data=await response.json();if(!data.ok)throw new Error();
-      sessionStorage.setItem('panel-pin',pin);render(data.respuestas||[]);
-    }catch{status.textContent='No se pudo conectar. Intenta de nuevo.';}
+      sessionStorage.setItem(KEY,token);status.textContent='';render(data.respuestas||[]);
+    }catch{login.hidden=false;result.hidden=true;status.className='status';status.textContent='No se pudo conectar. Intenta de nuevo.';}
+    finally{$('enter').disabled=false;}
   }
   $('pin-form').addEventListener('submit',event=>{event.preventDefault();load(`${$('user').value.trim().toLowerCase()}:${$('pass').value}`);});
-  if(sessionStorage.getItem('panel-pin'))load(sessionStorage.getItem('panel-pin'));
+  if(sessionStorage.getItem(KEY))load(sessionStorage.getItem(KEY));
 </script>
 </body>
 </html>
