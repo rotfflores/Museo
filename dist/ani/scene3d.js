@@ -528,7 +528,7 @@ function build() {
     camera.lookAt(home.clone().add(lookDirection(view.yaw,view.pitch)));
   }
 
-  function placeCamera(now) {
+  function placeCamera(now, dt = 1 / 60) {
     if (flight) {
       const t = Math.min(1, (now - flight.start) / flight.duration), k = ease(t);
       camera.position.lerpVectors(flight.from, flight.to, k);
@@ -538,8 +538,9 @@ function build() {
       return;
     }
     /* La mirada sólo cambia cuando la persona la mueve: sin deriva automática. */
-    view.yaw += (view.targetYaw - view.yaw) * 0.08;
-    view.pitch += (view.targetPitch - view.pitch) * 0.08;
+    const follow = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 9);
+    view.yaw += (view.targetYaw - view.yaw) * follow;
+    view.pitch += (view.targetPitch - view.pitch) * follow;
     camera.position.copy(home);
     camera.lookAt(camera.position.clone().add(lookDirection(view.yaw, view.pitch)));
   }
@@ -628,7 +629,7 @@ function build() {
     const now = performance.now(), dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     uniforms.uTime.value = reducedMotion.matches ? 2 : t;
     uniforms.uView.value = view.yaw;
-    placeCamera(now);
+    placeCamera(now, dt);
     if (!reducedMotion.matches) {
       heart.rotation.y = Math.sin(t * 0.45) * 1.1;
       heart.position.y = 1.7 + Math.sin(t * 1.3) * 0.07;
