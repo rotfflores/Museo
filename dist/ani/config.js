@@ -303,7 +303,7 @@ window.MUSEUM_CONFIG = {
        el cuarto es un «No» definitivo y se respeta. */
     question: {
       /* Worker de Cloudflare que guarda la respuesta (panel privado en /ani/panel/). Vacío = no se envía. */
-      answerEndpoint: "",
+      answerEndpoint: "https://museo-respuestas.cli0001091.workers.dev",
       plaque: "Una pregunta para ti",
       eyebrow: "UNA PREGUNTA PARA TI",
       intro: "No quiero apurarte, pero sí me nace preguntarte:",
