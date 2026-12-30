@@ -29,7 +29,11 @@ const obstacles=[
 
 let engine=null,initialized=false,fallback=false,selected=null,focused=null,flyingTo=null,hoverTarget=null,ping=null,firstFrame=null,returnPose=null,noteOpen=false;
 let exitTarget=null,exitOpen=0,exitOpening=false,pieceTarget=null,letterTarget=null,caseTarget=null,cloth=null,pieceSpot=null,namePlate=null,sheet=null,lid=null,giftCard=null,symbolMeshes=[];
-let anim=null;
+let anim=null,questionTarget=null,pendingFinale=false;
+const answeredKey=()=>`museo-${config.id}-respuesta`;
+const answered=()=>{try{return !!localStorage.getItem(answeredKey());}catch{return false;}};
+// Si la sala se completa antes de responder la pregunta, el cierre espera a la respuesta.
+function maybeFinale(){if(room.question&&!answered()){pendingFinale=true;return false;}openFinale();return true;}
 const targets=[];
 
 {const words=room.title.split(' '),last=words.pop();$('#artwork-title').innerHTML=words.length?`${escape(words.join(' '))} <em>${escape(last)}</em>`:escape(last);}
@@ -37,6 +41,7 @@ $('#artwork-subtitle').textContent=room.subtitle;
 $('#artwork-tour').innerHTML=[
   `<button class="tour-stop" data-artwork-tour="piece" type="button"><span class="tour-number">01</span><span>${escape(piece.plaque||'La obra')}<small>La obra central</small></span><span class="tour-check" aria-label="Pendiente">○</span></button>`,
   `<button class="tour-stop" data-artwork-tour="letter" type="button"><span class="tour-number">02</span><span>Mi carta para ti<small>El escritorio</small></span><span class="tour-check" aria-label="Pendiente">○</span></button>`,
+  ...(room.question?[`<button class="tour-stop" data-artwork-tour="question" type="button"><span class="tour-number">03</span><span>${escape(text(room.question.plaque||'Una pregunta para ti'))}<small>Un cuadro más</small></span><span class="tour-check" aria-label="Pendiente">○</span></button>`]:[]),
   `<button class="tour-stop" data-artwork-tour="vitrine" type="button"><span class="tour-number">✧</span><span>La vitrina secreta<small>Opcional · se abre con las cinco pistas</small></span><span class="tour-check" aria-hidden="true"></span></button>`
 ].join('');
 
@@ -55,7 +60,7 @@ function updateProgress() {
   $('#artwork-open-final').hidden=!completed();
   document.querySelectorAll('[data-artwork-tour]').forEach(button=>{
     const key=button.dataset.artworkTour;if(key==='vitrine')return;
-    const done=key==='piece'?revealed():letterRead(),check=button.querySelector('.tour-check');
+    const done=key==='piece'?revealed():key==='question'?answered():letterRead(),check=button.querySelector('.tour-check');
     button.classList.toggle('discovered',done);check.textContent=done?'✧':'○';check.setAttribute('aria-label',done?'Hecho':'Pendiente');
   });
   if(cloth&&revealed()&&anim?.kind!=='cloth'){cloth.visible=false;if(pieceSpot)pieceSpot.intensity=pieceSpot.userData.on;if(namePlate)namePlate.visible=true;}
@@ -64,7 +69,7 @@ function updateProgress() {
 }
 function nameOf(target) {
   if(!target)return room.subtitle;
-  return {exit:'La puerta al vestíbulo',piece:revealed()?`${config.couple} · ${config.celebration}`:(piece.plaque||'La obra cubierta'),letter:`Una carta para ${config.recipient}`,vitrine:'La vitrina secreta',bench:'El banco frente a la obra'}[target.id]||'';
+  return {exit:'La puerta al vestíbulo',piece:revealed()?`${config.couple} · ${config.celebration}`:(piece.plaque||'La obra cubierta'),letter:`Una carta para ${config.recipient}`,vitrine:'La vitrina secreta',question:text(room.question?.plaque||'Una pregunta para ti'),bench:'El banco frente a la obra'}[target.id]||'';
 }
 function setTarget(target){selected=target;$('#artwork-target-name').textContent=nameOf(target);}
 function fallbackMode(){fallback=true;$('#artwork-fallback').hidden=false;$('#artwork-stage').classList.add('without-webgl');}
@@ -235,6 +240,32 @@ function buildRoom() {
     caseTarget={id:'vitrine',focus:new THREE.Vector3(CASE.x,1.05,CASE.z),approach:{x:CASE.x-1.05,z:CASE.z+1.6},hits:[hit],marker:marker(CASE.x-1.05,CASE.z+1.6,.45),glow:[],lift:chest,rise:[0,.02,0],halo:[CASE.x,1.3,CASE.z,1.3]};
     targets.push(caseTarget);
   }
+  // Museo de Ani: un cuadro más en el muro derecho, con la pregunta pintada.
+  if(room.question){
+    const QW=1.9,QH=1.45,QY=2.25,QZ=.4,group=new THREE.Group();group.position.set(HALF-.04,QY,QZ);group.rotation.y=-Math.PI/2;scene.add(group);
+    const frameMaterial=goldTrim.clone(),b=.13;
+    for(const [w,h,x,y] of [[QW+b*2,b,0,QH/2+b/2],[QW+b*2,b,0,-QH/2-b/2],[b,QH,-QW/2-b/2,0],[b,QH,QW/2+b/2,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.1),frameMaterial);m.position.set(x,y,.05);group.add(m);}
+    const canvasMap=texture(1024,782,(g,w,h)=>{
+      g.fillStyle='#f8ead2';g.fillRect(0,0,w,h);
+      for(const [x,y,r,c] of [[.2,.15,.6,'rgba(255,246,220,.95)'],[.85,.3,.5,'rgba(246,201,176,.8)'],[.3,.95,.55,'rgba(217,195,228,.8)'],[.9,.95,.5,'rgba(243,214,164,.85)']]){const grad=g.createRadialGradient(x*w,y*h,0,x*w,y*h,r*w);grad.addColorStop(0,c);grad.addColorStop(1,'rgba(248,234,210,0)');g.fillStyle=grad;g.fillRect(0,0,w,h);}
+      // Pinceladas suaves para que parezca óleo.
+      for(let i=0;i<260;i++){g.strokeStyle=`rgba(${190+rand()*60},${150+rand()*70},${130+rand()*80},${.04+rand()*.06})`;g.lineWidth=6+rand()*14;g.beginPath();const x=rand()*w,y=rand()*h;g.moveTo(x,y);g.quadraticCurveTo(x+rand()*60-30,y+rand()*30-15,x+rand()*120-60,y+rand()*40-20);g.stroke();}
+      g.textAlign='center';g.fillStyle='#9a7b45';g.font='500 24px "Segoe UI", Arial, sans-serif';g.letterSpacing='10px';g.fillText(text(room.question.eyebrow||'UNA PREGUNTA PARA TI'),w/2,110);g.letterSpacing='0px';
+      g.fillStyle='#3f3326';let size=60;g.font=`italic ${size}px Georgia, "Times New Roman", serif`;
+      const q=text(room.question.text),lines=[];const fit=()=>{lines.length=0;let line='';for(const word of q.split(' ')){const next=line?`${line} ${word}`:word;if(g.measureText(next).width>w-150&&line){lines.push(line);line=word;}else line=next;}lines.push(line);};
+      fit();while(lines.length*size*1.25>h-300&&size>34){size-=2;g.font=`italic ${size}px Georgia, "Times New Roman", serif`;fit();}
+      const top=h/2-(lines.length-1)*size*1.25/2+10;lines.forEach((line,i)=>g.fillText(line,w/2,top+i*size*1.25));
+      g.font='54px serif';g.fillText('🤍',w/2,h-70);
+    });
+    canvasMap.anisotropy=4;
+    const painting=new THREE.Mesh(new THREE.PlaneGeometry(QW,QH),new THREE.MeshStandardMaterial({map:canvasMap,roughness:.85}));painting.position.z=.02;group.add(painting);
+    const plaqueMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.05*300/1024),new THREE.MeshBasicMaterial({map:plaqueTexture('UN CUADRO MÁS',text(room.question.plaque||'Una pregunta para ti'),''),toneMapped:false}));plaqueMesh.position.set(0,-QH/2-.42,.02);group.add(plaqueMesh);
+    const light=new THREE.PointLight('#ffe2b4',3,4.5,1.6);light.position.set(-.9,1.4,1.2);group.add(light);
+    const hit=new THREE.Mesh(new THREE.BoxGeometry(QW+.4,QH+.9,.3),new THREE.MeshBasicMaterial({visible:false}));hit.position.set(0,-.2,.1);group.add(hit);
+    const fx=HALF-.04,approach={x:HALF-2.7,z:QZ};
+    questionTarget={id:'question',focus:new THREE.Vector3(fx,QY-.1,QZ),approach,artwork:{x:fx,y:QY-.2,z:QZ,width:QW+.6,height:QH+1,out:[-1,0,0]},hits:[hit,painting,plaqueMesh],marker:marker(approach.x,approach.z,.45),glow:[frameMaterial],lift:plaqueMesh,rise:[0,.02,0],halo:[fx-.3,QY,QZ,2.4]};
+    targets.push(questionTarget);
+  }
   // Puerta de regreso al vestíbulo: detrás de la cámara, por donde se entra.
   {
     const door=new THREE.Group();door.position.set(0,0,FRONT-.04);door.rotation.y=Math.PI;scene.add(door);
@@ -322,8 +353,8 @@ function approachArtwork() {
   engine.guideTo({id:'approach',focus:new THREE.Vector3(0,ART_Y-.25,BACK),approach:{x:0,z:BENCH.z+1.35},hits:[],marker:null},{select:false});
 }
 function guide(key,source=null) {
-  if(fallback||!engine){({piece:openPiece,letter:openLetterNote,vitrine:openVitrine})[key](source||undefined);return;}
-  goTo({piece:pieceTarget,letter:letterTarget,vitrine:caseTarget}[key],{source});
+  if(fallback||!engine){({piece:openPiece,letter:openLetterNote,vitrine:openVitrine,question:openQuestionNote})[key](source||undefined);return;}
+  goTo({piece:pieceTarget,letter:letterTarget,vitrine:caseTarget,question:questionTarget}[key],{source});
 }
 function stepBack() {
   closeNote(false,false);
@@ -433,7 +464,7 @@ function openPiece(source=$('#artwork-stage')) {
     showNote({eyebrow:'LA OBRA FINAL',title:text(piece.plaque||'Para ti'),source,body:`<p class="room-note-description">Hay algo bajo esta tela que quiero que veas.</p><div class="future-actions"><button id="artwork-reveal" class="button primary" type="button">Descubrir la obra</button></div>`});
     $('#artwork-reveal').addEventListener('click',()=>{
       const pose=returnPose;closeNote(false,false);returnPose=pose;
-      play('cloth',2.2,()=>{const progress=discover(PIECE_ID);showPiece(source);if(progress.newlyCompleted)setTimeout(()=>openFinale(),reducedMotion.matches?200:900);});
+      play('cloth',2.2,()=>{const progress=discover(PIECE_ID);showPiece(source);if(progress.newlyCompleted)setTimeout(()=>maybeFinale(),reducedMotion.matches?200:900);});
     });
     return;
   }
@@ -475,7 +506,7 @@ function readLetter(source) {
   const pose=returnPose;closeNote(false,false);returnPose=pose;
   play('sheet',.9,()=>{
     const progress=discover(LETTER_ID);
-    showLetter(source,()=>{if(sheet)sheet.visible=false;if(room.question)setTimeout(()=>askQuestion(()=>{if(progress.newlyCompleted)openFinale();else resume();}),reducedMotion.matches?0:350);else if(progress.newlyCompleted)openFinale();else if(!$('#artwork-screen').hidden&&engine&&returnPose){const back=returnPose;returnPose=null;resume();engine.guideTo({id:'return',focus:back.focus,approach:{x:back.x,z:back.z},hits:[],marker:null},{select:false});}});
+    showLetter(source,()=>{if(sheet)sheet.visible=false;if(progress.newlyCompleted&&!room.question)openFinale();else if(room.question&&!answered()){if(progress.newlyCompleted)pendingFinale=true;setTimeout(()=>{if(fallback||!engine||!questionTarget)openQuestionNote();else{returnPose=null;goTo(questionTarget);}},reducedMotion.matches?0:350);}else if(progress.newlyCompleted)openFinale();else if(!$('#artwork-screen').hidden&&engine&&returnPose){const back=returnPose;returnPose=null;resume();engine.guideTo({id:'return',focus:back.focus,approach:{x:back.x,z:back.z},hits:[],marker:null},{select:false});}});
   });
 }
 function showLetter(source=$('#artwork-stage'),after=null) {
@@ -493,7 +524,11 @@ function showLetter(source=$('#artwork-stage'),after=null) {
 
 /* La pregunta: aparece al cerrar la carta, pintada en un cuadro. Los primeros «No» se toman como broma y cambian de texto;
    después del último, el «No» es definitivo y se respeta. El «Sí» nunca es obligatorio. */
-const ANSWER_KEY=`museo-${config.id}-respuesta`;
+const ANSWER_KEY=answeredKey();
+function openQuestionNote(source=$('#artwork-stage')) {
+  showNote({eyebrow:'UN CUADRO MÁS',title:text(room.question.plaque||'Una pregunta para ti'),source,body:`<p class="room-note-description">${answered()?'Ya respondiste. Puedes volver a verla cuando quieras.':'En este cuadro hay algo que quiero preguntarte.'}</p><div class="future-actions"><button id="artwork-ask" class="button primary" type="button">Ver la pregunta</button></div>`});
+  $('#artwork-ask').addEventListener('click',()=>{const pose=returnPose;closeNote(false,false);returnPose=pose;askQuestion(()=>{updateProgress();if(pendingFinale&&answered()){pendingFinale=false;openFinale();}else resume();});});
+}
 function frameMarkup(inner,extra=''){return `<div class="question-painting ${extra}"><div class="question-canvas">${inner}</div></div><p class="question-plaque">${escape(text(room.question.plaque||'Una pregunta para ti'))}</p>`;}
 function askQuestion(after) {
   const ask=room.question,tries=ask.noReplies||[];let count=0,finished=false;
@@ -509,15 +544,15 @@ function askQuestion(after) {
     // La respuesta también se guarda en la base de datos para el panel privado del remitente.
     if(ask.answerEndpoint)fetch(`${ask.answerEndpoint.replace(/\/$/,'')}/respuesta`,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({museum:config.id,answer:value,nos:count,device:navigator.userAgent.slice(0,160)})}).catch(()=>{});
   };
-  yes.addEventListener('click',()=>{save('si');buzz([30,60,30,60,80]);finished=true;answered('yes',after);});
+  yes.addEventListener('click',()=>{save('si');buzz([30,60,30,60,80]);finished=true;showAnswerResult('yes',after);});
   no.addEventListener('click',()=>{
     count++;buzz(12);
-    if(count>tries.length){save('no');finished=true;answered('no',after);return;}
+    if(count>tries.length){save('no');finished=true;showAnswerResult('no',after);return;}
     yes.style.setProperty('--grow',String(1+count*.18));
     no.textContent=tries[count-1];no.classList.remove('question-wiggle');void no.offsetWidth;no.classList.add('question-wiggle');
   });
 }
-function answered(kind,after) {
+function showAnswerResult(kind,after) {
   const ask=room.question,r=kind==='yes'?{face:ask.yesFace,eyebrow:ask.yesEyebrow,title:ask.yesTitle,message:ask.yesMessage}:{face:ask.noFace,eyebrow:ask.noEyebrow,title:ask.noTitle,message:ask.noMessage};
   Museum.openContent({className:'final-question',source:$('#artwork-stage'),onClose:()=>after?.(),html:frameMarkup(`
     ${kind==='yes'?`<div class="question-hearts" aria-hidden="true">${Array.from({length:18},(_,i)=>`<span style="--x:${(i*37)%100}%;--d:${(i%6)*.35}s;--s:${.7+(i%4)*.25}">${i%3?'♥':'🤍'}</span>`).join('')}</div>`:''}
@@ -599,6 +634,7 @@ function openTarget(target=selected,source){
   else if(target.id==='piece')openPiece(source);
   else if(target.id==='letter')openLetterNote(source);
   else if(target.id==='vitrine')openVitrine(source);
+  else if(target.id==='question')openQuestionNote(source);
   else if(target.id==='bench')approachArtwork();
 }
 function openHelp(source) {

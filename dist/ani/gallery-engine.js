@@ -21,7 +21,7 @@ export function createGallery({container,scene,camera,obstacles,targets,onTarget
   const canvas=renderer.domElement;canvas.className='gallery-canvas';canvas.setAttribute('aria-hidden','true');container.prepend(canvas);
   const view={yaw:0,pitch:-.03},keys=new Set(),pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();
   const meshes=targets.flatMap(target=>target.hits);
-  let active=false,paused=false,running=false,raf=0,last=0,drag=null,flight=null,selected=null,pointerInside=false,hovered=null,rendered=false,locked=false;
+  let active=false,paused=false,running=false,raf=0,last=0,drag=null,flight=null,selected=null,pointerInside=false,hovered=null,rendered=false,locked=false,inertia=null;
   const resolveTarget=object=>targets.find(target=>target.hits.includes(object));
   function setTarget(target) {
     if(selected===target)return;
@@ -61,8 +61,9 @@ export function createGallery({container,scene,camera,obstacles,targets,onTarget
     if(!running)return;
     const dt=Math.min((now-last)/1000||0,.045);last=now;
     if(!paused) {
-      if(flight)updateFlight(dt);
+      if(flight){inertia=null;updateFlight(dt);}
       else {
+        if(inertia&&!drag){view.yaw+=inertia.yaw*dt;view.pitch=THREE.MathUtils.clamp(view.pitch+inertia.pitch*dt,-.5,.55);const decay=Math.exp(-dt*5);inertia.yaw*=decay;inertia.pitch*=decay;if(Math.abs(inertia.yaw)<.02&&Math.abs(inertia.pitch)<.02)inertia=null;}
         const forward=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);
         const strafe=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
         if(forward||strafe){
@@ -92,14 +93,16 @@ export function createGallery({container,scene,camera,obstacles,targets,onTarget
   }
   function hover(target){if(hovered===target)return;hovered=target;canvas.style.cursor=target?'pointer':'';onHover?.(target);}
   canvas.addEventListener('pointerdown',event=>{
-    if(paused||locked)return;keys.clear();drag={x:event.clientX,y:event.clientY,time:performance.now(),yaw:view.yaw,pitch:view.pitch,moved:false,flying:!!flight};
+    if(paused||locked)return;keys.clear();inertia=null;drag={x:event.clientX,y:event.clientY,time:performance.now(),yaw:view.yaw,pitch:view.pitch,moved:false,flying:!!flight,vy:0,vp:0,lt:performance.now(),ly:view.yaw,lp:view.pitch};
     try{canvas.setPointerCapture(event.pointerId);}catch{/* Puntero ya liberado. */}container.focus({preventScroll:true});
     // El primer toque ya ilumina la pieza, igual que pasar el mouse por encima.
     if(event.pointerType!=='mouse'){const hit=pick(event,meshes);hover(hit?resolveTarget(hit.object):null);}
   });
   canvas.addEventListener('pointermove',event=>{
     if(paused||locked)return;
-    if(drag){if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>8){drag.moved=true;flight=null;container.classList.remove('guiding');if(event.pointerType!=='mouse')hover(null);}if(!drag.moved)return;view.yaw=drag.yaw+(event.clientX-drag.x)/container.clientWidth*2.5;view.pitch=THREE.MathUtils.clamp(drag.pitch+(event.clientY-drag.y)/container.clientHeight*1.6,-.5,.55);}
+    if(drag){if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>8){drag.moved=true;flight=null;container.classList.remove('guiding');if(event.pointerType!=='mouse')hover(null);}if(!drag.moved)return;view.yaw=drag.yaw+(event.clientX-drag.x)/container.clientWidth*2.5;view.pitch=THREE.MathUtils.clamp(drag.pitch+(event.clientY-drag.y)/container.clientHeight*1.6,-.5,.55);
+      // Velocidad del giro (suavizada) para que al soltar la vista siga un poco y frene sola.
+      const t=performance.now(),span=Math.max(8,t-drag.lt)/1000;drag.vy=drag.vy*.6+(view.yaw-drag.ly)/span*.4;drag.vp=drag.vp*.6+(view.pitch-drag.lp)/span*.4;drag.lt=t;drag.ly=view.yaw;drag.lp=view.pitch;}
     else if(event.pointerType==='mouse'){const rect=canvas.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);pointerInside=true;const hit=flight?null:pick(event,meshes);hover(hit?resolveTarget(hit.object):null);}
   });
   function release(){drag=null;pointerInside=false;}
@@ -116,10 +119,11 @@ export function createGallery({container,scene,camera,obstacles,targets,onTarget
       onTap?.(null,ground?ground.point:null);
       return;
     }
-    // Deslizar rápido: a los lados cambia de pieza, hacia abajo da un paso atrás.
+    // Museo de Ani: al soltar, la vista conserva el giro y frena con inercia (sin regresar ni saltar de pieza).
+    if(performance.now()-start.lt<120)inertia={yaw:THREE.MathUtils.clamp(start.vy,-4,4),pitch:THREE.MathUtils.clamp(start.vp,-2,2)};
+    // Deslizar rápido hacia abajo da un paso atrás.
     const dx=event.clientX-start.x,dy=event.clientY-start.y,quick=performance.now()-start.time<450;
-    if(event.pointerType==='touch'&&quick&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)onSwipe?.(dx<0?'left':'right',()=>{view.yaw=start.yaw;view.pitch=start.pitch;});
-    else if(event.pointerType==='touch'&&quick&&dy>70&&dy>Math.abs(dx)*1.4)onSwipe?.('down',()=>{view.yaw=start.yaw;view.pitch=start.pitch;});
+    if(event.pointerType==='touch'&&quick&&dy>70&&dy>Math.abs(dx)*1.4)onSwipe?.('down',()=>{view.yaw=start.yaw;view.pitch=start.pitch;});
   });canvas.addEventListener('pointercancel',()=>{release();hover(null);});canvas.addEventListener('pointerleave',leave);
   // Las tres piezas se abren con un botón; la pequeña llave admite un toque sin arrastre.
   container.addEventListener('keydown',event=>{
